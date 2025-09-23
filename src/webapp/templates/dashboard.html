@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de datos</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h2>Panel de visualización de datos</h2>
+    <canvas id="scoreChart" width="400" height="200"></canvas>
+    <canvas id="riskChart" width="400" height="200"></canvas>
+    <script>
+    const scores = {{ scores|tojson | safe }};
+    const risks = {{ risks|tojson | safe }};
+        // Gráfica de puntajes
+        new Chart(document.getElementById('scoreChart'), {
+            type: 'bar',
+            data: {
+                labels: scores.map((_, i) => 'Encuesta ' + (i+1)),
+                datasets: [{
+                    label: 'Puntaje total',
+                    data: scores,
+                    backgroundColor: 'rgba(54, 162, 235, 0.5)'
+                }]
+            }
+        });
+        // Gráfica de riesgos
+        const riskCounts = risks.reduce((acc, r) => { acc[r] = (acc[r]||0)+1; return acc; }, {});
+        new Chart(document.getElementById('riskChart'), {
+            type: 'pie',
+            data: {
+                labels: Object.keys(riskCounts),
+                datasets: [{
+                    label: 'Riesgo',
+                    data: Object.values(riskCounts),
+                    backgroundColor: ['#e74c3c','#f1c40f','#2ecc71']
+                }]
+            }
+        });
+    </script>
+    <h3>Encuestas registradas</h3>
+    <table border="1">
+        <tr>
+            <th>ID Encuesta</th><th>ID Usuario</th><th>Fecha</th><th>Puntaje</th><th>Riesgo</th><th>Acción</th>
+        </tr>
+        {% for s in surveys %}
+        <tr>
+            <td>{{ s['survey_id'] }}</td>
+            <td>{{ s['user_id'] }}</td>
+            <td>{{ s['timestamp'] }}</td>
+            <td>{{ s['total_score'] }}</td>
+            <td>{{ s['risk_flag'] }}</td>
+            <td><a href="{{ url_for('recommendations', risk_flag=s['risk_flag']) }}">Ver recomendaciones</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('home') }}">Volver al inicio</a>
+</body>
+</html>

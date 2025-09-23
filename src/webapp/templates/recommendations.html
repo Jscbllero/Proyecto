@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Recomendaciones</title>
+</head>
+<body>
+    <h2>Recomendaciones para riesgo: {{ risk_flag }}</h2>
+    <ul>
+        {% for r in resources %}
+            <li>{{ r }}</li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('dashboard') }}">Volver al panel</a>
+</body>
+</html>

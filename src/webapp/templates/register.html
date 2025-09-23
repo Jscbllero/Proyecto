@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar usuario</title>
+</head>
+<body>
+    <h2>Registro de usuario</h2>
+    <form method="post">
+        Nombre: <input type="text" name="first_name" required><br>
+        Apellido: <input type="text" name="last_name" required><br>
+        Fecha de nacimiento: <input type="date" name="birthdate" required><br>
+        Género: <select name="gender">
+            <option value="F">Femenino</option>
+            <option value="M">Masculino</option>
+            <option value="O">Otro</option>
+        </select><br>
+        Ubicación: <input type="text" name="location"><br>
+        Consentimiento: <input type="checkbox" name="consent" checked> Acepto<br>
+        Etiquetas de perfil: <input type="text" name="profile_tags"><br>
+        <input type="submit" value="Registrar">
+    </form>
+    <a href="{{ url_for('home') }}">Volver al inicio</a>
+</body>
+</html>

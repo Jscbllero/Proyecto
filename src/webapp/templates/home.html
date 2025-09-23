@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Emotional Monitor - Inicio</title>
+</head>
+<body>
+    <h1>Bienvenido a Emotional Monitor</h1>
+    <nav>
+        <a href="{{ url_for('register') }}">Registrar usuario</a> |
+        <a href="{{ url_for('survey') }}">Responder encuesta</a> |
+        <a href="{{ url_for('dashboard') }}">Panel de datos</a>
+    </nav>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+</body>
+</html>

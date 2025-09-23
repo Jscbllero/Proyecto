@@ -1,0 +1,7 @@
+pandas
+pytest
+black
+flake8
+flask
+pandas
+plotly

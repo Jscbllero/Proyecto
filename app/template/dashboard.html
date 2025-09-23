@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+
+{% if data %}
+    <h3>Gráficas</h3>
+    <div>
+    {{ graph1|safe }}
+    </div>
+    <div>
+    {{ graph2|safe }}
+    </div>
+
+    <h3>Datos crudos</h3>
+    <table border="1">
+    <tr>
+        <th>User ID</th>
+        <th>Estado de ánimo</th>
+        <th>Horas de sueño</th>
+        <th>Fecha</th>
+    </tr>
+    {% for row in data %}
+    <tr>
+        <td>{{ row['user_id'] }}</td>
+        <td>{{ row['mood'] }}</td>
+        <td>{{ row['sleep_hours'] }}</td>
+        <td>{{ row['date'] }}</td>
+    </tr>
+    {% endfor %}
+    </table>
+{% else %}
+    <p>No hay datos de encuestas aún.</p>
+{% endif %}
+{% endblock %}

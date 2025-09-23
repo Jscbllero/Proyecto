@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Encuesta emocional</title>
+</head>
+<body>
+    <h2>Encuesta emocional</h2>
+    <form method="post">
+        Usuario:
+        <select name="user_id">
+            {% for u in users %}
+                <option value="{{ u['user_id'] }}">{{ u['first_name'] }} {{ u['last_name'] }}</option>
+            {% endfor %}
+        </select><br>
+        ¿Cómo te has sentido hoy? (0-3): <input type="number" name="q1" min="0" max="3" required><br>
+        ¿Has dormido bien? (0-3): <input type="number" name="q2" min="0" max="3" required><br>
+        ¿Te has sentido apoyado? (0-3): <input type="number" name="q3" min="0" max="3" required><br>
+        ¿Has tenido dificultades para concentrarte? (0-3): <input type="number" name="q4" min="0" max="3" required><br>
+        Notas adicionales: <input type="text" name="notes"><br>
+        <input type="submit" value="Enviar encuesta">
+    </form>
+    <a href="{{ url_for('home') }}">Volver al inicio</a>
+</body>
+</html>
