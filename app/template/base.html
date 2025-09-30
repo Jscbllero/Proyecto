@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Emotional Monitor{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    {% block head %}{% endblock %}
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <nav class="bg-indigo-700 p-4 text-white flex justify-between items-center">
+        <div class="font-bold text-lg">Emotional Monitor</div>
+        <div class="space-x-4">
+            <a href="/" class="hover:underline">Inicio</a>
+            <a href="/register" class="hover:underline">Registro</a>
+            <a href="/survey" class="hover:underline">Encuesta</a>
+            <a href="/dashboard" class="hover:underline">Panel</a>
+        </div>
+    </nav>
+    <main class="py-8">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
