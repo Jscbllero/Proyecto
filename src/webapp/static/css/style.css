@@ -1,0 +1,8 @@
+/* Small custom styles migrated from app/static/style.css */
+body {
+  font-family: Arial, sans-serif;
+}
+nav a { margin: 0 10px; }
+
+/* Additional small helpers */
+.container { max-width: 1100px; }

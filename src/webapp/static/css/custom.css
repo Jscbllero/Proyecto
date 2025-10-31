@@ -1,0 +1,157 @@
+/* Custom site styles for a modern look */
+:root{
+    --primary: #2563eb;
+    --primary-light: #60a5fa;
+    --primary-dark: #1e40af;
+    --muted: #64748b;
+    --success: #059669;
+    --danger: #dc2626;
+    --heading: #0f172a;
+    --text: #334155;
+    --surface: #ffffff;
+    --surface-hover: #f8fafc;
+}
+
+body{
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* Hero section */
+.hero{ 
+    background: linear-gradient(180deg, var(--surface) 0%, #f0f9ff 100%);
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero .display-5{ 
+    color: var(--heading);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+.hero .lead {
+    color: var(--text);
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.hero-image {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04)) 
+            drop-shadow(0 4px 3px rgb(0 0 0 / 0.1));
+    transition: transform 0.3s ease;
+}
+
+.hero-image:hover {
+    transform: translateY(-5px);
+}
+
+/* Cards and buttons */
+.card {
+    border: none;
+    background: var(--surface);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.card h5 { 
+    color: var(--heading);
+    font-weight: 600;
+}
+
+.btn-primary{ 
+    background: var(--primary);
+    border-color: var(--primary);
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.btn-primary.shadow{ 
+    box-shadow: 0 6px 18px rgba(37,99,235,0.2);
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+    padding: 0.75rem 1.5rem;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+/* Form tweaks */
+.form-text{ color: var(--muted); }
+
+/* Navigation */
+.navbar {
+    background: var(--surface) !important;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+    color: var(--text);
+    transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+    color: var(--primary);
+}
+
+.navbar-brand {
+    font-weight: 600;
+    color: var(--heading) !important;
+}
+
+/* Small utility */
+.text-primary { color: var(--primary) !important; }
+.text-success { color: var(--success) !important; }
+.text-danger { color: var(--danger) !important; }
+.mt-2-sm { margin-top: .5rem; }
+.mb-lg-0 { margin-bottom: 0 !important; }
+
+/* Badge styles */
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.025em;
+}
+
+.bg-primary-light {
+    background-color: #dbeafe !important;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .hero-image,
+    .card,
+    .btn-primary,
+    .btn-outline-primary {
+        transition: none;
+    }
+}
+
+/* High contrast mode support */
+@media (forced-colors: active) {
+    .btn-primary,
+    .btn-outline-primary {
+        border: 2px solid currentColor;
+    }
+}

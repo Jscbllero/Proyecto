@@ -24,23 +24,39 @@ Cómo ejecutar (local)
 ## Cómo ejecutar el proyecto
 
 1. **Activar entorno virtual**
-   - En Windows PowerShell:
-     ```powershell
-     .\entorno\Scripts\Activate.ps1
-     ```
-   - En CMD:
-     ```cmd
-     .\entorno\Scripts\activate.bat
-     ```
-   - En Linux/Mac:
-     ```bash
-     source entorno/bin/activate
-     ```
+    - En Windows PowerShell:
+       ```powershell
+       .\venv\Scripts\Activate.ps1
+       ```
+    - En CMD:
+       ```cmd
+       .\venv\Scripts\activate.bat
+       ```
+    - En Linux/Mac:
+       ```bash
+       source venv/bin/activate
+       ```
 
 2. **Instalar dependencias**
    ```powershell
    pip install -r requirements.txt
    ```
+
+### Dependencias mínimas (ejemplo de `requirements.txt`)
+
+Si aún no tienes un `requirements.txt`, crea uno con al menos las dependencias mínimas usadas en el proyecto. Ejemplo:
+
+```text
+numpy==2.3.4
+Flask==3.1.2
+# Añade aquí otras dependencias opcionales: pandas, matplotlib, seaborn, etc.
+```
+
+Luego instala con:
+
+```powershell
+pip install -r requirements.txt
+```
 
 
 3. **Ejecutar la plataforma web**
@@ -62,9 +78,19 @@ Cómo ejecutar (local)
 
 ## Estructura del proyecto
 
-- `entorno/` : Entorno virtual de Python (no se sube al repositorio)
+- `venv/` : Entorno virtual de Python (no se sube al repositorio)
 - `src/scripts/` : Scripts principales
 - `data/` : Archivos CSV de ejemplo
 - `tests/` : Pruebas unitarias
 - `requirements.txt` : Dependencias del proyecto
 - `.gitignore` : Archivos y carpetas excluidas del repositorio
+
+## Utilidades rápidas
+
+El repositorio contiene varios scripts de utilidad que facilitan pruebas y generación de artefactos visuales:
+
+- `python src/scripts/simulate_registration.py` — Pobla `data/users_sample.csv` con usuarios de ejemplo.
+- `python src/scripts/surveys.py` — Genera encuestas de ejemplo en `data/surveys_sample.csv`.
+- `python scripts/generate_plot.py` — Lee `data/surveys_sample.csv` y genera un histograma PNG (`src/webapp/static/plots/scores_hist.png`) usando `pandas` + `seaborn`/`matplotlib`. Útil para pre-generar la imagen mostrada en el dashboard.
+
+Consejo: si tu entorno de despliegue no tiene `seaborn`/`matplotlib`, puedes ejecutar `generate_plot.py` en un equipo que sí las tenga y copiar la imagen en `src/webapp/static/plots/`.

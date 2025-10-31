@@ -1,4 +1,4 @@
-#"""Utilidades: generación de IDs y funciones de riesgo simples."""
+# Simple utilities for ID generation and risk assessment
 from datetime import datetime
 import uuid
 
@@ -12,19 +12,17 @@ def gen_id(prefix: str) -> str:
 
 
 def score_to_risk(score: int) -> str:
-    """Map a numeric score to a risk category.
-
-    Example thresholds (change as needed):
-    0-3 -> low
-    4-6 -> moderate
-    7+  -> high
+    """Convert numeric score to risk level:
+    1-2: low
+    3-4: moderate
+    5+: high
     """
     try:
         s = int(score)
-    except Exception:
+        if s <= 2:
+            return 'low'
+        if s <= 4:
+            return 'moderate'
+        return 'high'
+    except:
         return 'low'
-    if s <= 3:
-        return 'low'
-    if s <= 6:
-        return 'moderate'
-    return 'high'

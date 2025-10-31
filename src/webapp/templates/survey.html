@@ -1,25 +1,75 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Encuesta emocional</title>
-</head>
-<body>
-    <h2>Encuesta emocional</h2>
-    <form method="post">
-        Usuario:
-        <select name="user_id">
-            {% for u in users %}
-                <option value="{{ u['user_id'] }}">{{ u['first_name'] }} {{ u['last_name'] }}</option>
-            {% endfor %}
-        </select><br>
-        ¿Cómo te has sentido hoy? (0-3): <input type="number" name="q1" min="0" max="3" required><br>
-        ¿Has dormido bien? (0-3): <input type="number" name="q2" min="0" max="3" required><br>
-        ¿Te has sentido apoyado? (0-3): <input type="number" name="q3" min="0" max="3" required><br>
-        ¿Has tenido dificultades para concentrarte? (0-3): <input type="number" name="q4" min="0" max="3" required><br>
-        Notas adicionales: <input type="text" name="notes"><br>
-        <input type="submit" value="Enviar encuesta">
-    </form>
-    <a href="{{ url_for('home') }}">Volver al inicio</a>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block title %}Encuesta · Emotional Monitor{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-start mb-4">
+                        <div class="me-3">
+                            <img src="{{ url_for('static', filename='img/register-illustration.svg') }}" alt="Encuesta" style="height:64px;"/>
+                        </div>
+                        <div>
+                            <h3 class="card-title mb-0">Encuesta emocional</h3>
+                            <small class="text-muted">Toma menos de 2 minutos y ayuda a identificar necesidades.</small>
+                        </div>
+                    </div>
+
+                    <form method="post" novalidate>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Usuario</label>
+                                <select class="form-select" name="user_id" required>
+                                    {% for u in users %}
+                                        <option value="{{ u.user_id }}">{{ u.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">¿Cómo te has sentido hoy? (1-5)</label>
+                                <input class="form-control" type="number" name="mood" min="1" max="5" required>
+                                <div class="form-text">1 muy mal — 5 muy bien</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Nivel de estrés (1-5)</label>
+                                <input class="form-control" type="number" name="stress" min="1" max="5" required>
+                                <div class="form-text">1 bajo — 5 alto</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Horas de sueño</label>
+                                <input class="form-control" type="number" name="sleep" min="0" max="24" step="0.5" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Ejercicio</label>
+                                <select class="form-select" name="exercise" required>
+                                    <option value="no">No</option>
+                                    <option value="light">Ligero</option>
+                                    <option value="moderate">Moderado</option>
+                                    <option value="intense">Intenso</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Notas adicionales</label>
+                                <textarea class="form-control" name="notes" rows="3" placeholder="Describe cualquier evento significativo del día..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-2">
+                            <button class="btn btn-primary btn-lg" type="submit">Enviar</button>
+                            <a href="{{ url_for('home') }}" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

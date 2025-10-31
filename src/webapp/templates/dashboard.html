@@ -1,59 +1,288 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Panel de datos</title>
+{% extends 'base.html' %}
+
+{% block title %}Dashboard · Emotional Monitor{% endblock %}
+
+{% block head %}
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
-    <h2>Panel de visualización de datos</h2>
-    <canvas id="scoreChart" width="400" height="200"></canvas>
-    <canvas id="riskChart" width="400" height="200"></canvas>
+    <style>
+        .stat-card { 
+            min-width: 160px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        .plot-img { 
+            max-width: 100%; 
+            height: auto; 
+            border-radius: 8px; 
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+        .correlation-card {
+            background: linear-gradient(135deg, #f6f8ff 0%, #ffffff 100%);
+        }
+        .chart-card {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .chart-wrapper { 
+            height: 300px; 
+        }
+        .chart-wrapper canvas { 
+            width: 100% !important; 
+            height: 100% !important; 
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Panel de Control Emocional</h2>
+        <a href="{{ url_for('home') }}" class="btn btn-outline-primary">Inicio</a>
+    </div>
+
+    <!-- Stats Summary -->
+    {% if stats %}
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="stat-card p-3 text-center">
+                <div class="text-muted mb-2">Total Encuestas</div>
+                <div class="h3 mb-0">{{ stats.total_surveys }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card p-3 text-center">
+                <div class="text-muted mb-2">Ánimo Promedio</div>
+                <div class="h3 mb-0">{{ stats.avg_mood }}<small class="text-muted">/5</small></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card p-3 text-center">
+                <div class="text-muted mb-2">Estrés Promedio</div>
+                <div class="h3 mb-0">{{ stats.avg_stress }}<small class="text-muted">/5</small></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card p-3 text-center">
+                <div class="text-muted mb-2">Sueño Promedio</div>
+                <div class="h3 mb-0">{{ stats.avg_sleep }}<small class="text-muted">h</small></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Static Plots -->
+    <div class="row g-4 mb-4">
+        <!-- Estados de Ánimo -->
+        <div class="col-md-6">
+            <div class="chart-card card">
+                <div class="card-body">
+                    <h5 class="card-title">Estados de Ánimo</h5>
+                    <img src="{{ plots.mood_plot }}" class="plot-img" alt="Distribución de estados de ánimo">
+                    <div class="mt-2 text-muted small">
+                        <p>1: Muy mal, 2: Mal, 3: Regular, 4: Bien, 5: Muy bien</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Niveles de Estrés -->
+        <div class="col-md-6">
+            <div class="chart-card card">
+                <div class="card-body">
+                    <h5 class="card-title">Niveles de Estrés</h5>
+                    <img src="{{ plots.stress_plot }}" class="plot-img" alt="Distribución de niveles de estrés">
+                    <div class="mt-2 text-muted small">
+                        <p>1: Muy bajo, 2: Bajo, 3: Moderado, 4: Alto, 5: Muy alto</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Horas de Sueño -->
+        <div class="col-md-6">
+            <div class="chart-card card">
+                <div class="card-body">
+                    <h5 class="card-title">Horas de Sueño</h5>
+                    <img src="{{ plots.sleep_plot }}" class="plot-img" alt="Distribución de horas de sueño">
+                </div>
+            </div>
+        </div>
+
+        <!-- Actividad Física -->
+        <div class="col-md-6">
+            <div class="chart-card card">
+                <div class="card-body">
+                    <h5 class="card-title">Actividad Física</h5>
+                    <img src="{{ plots.exercise_plot }}" class="plot-img" alt="Distribución de actividad física">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Charts -->
+    <div class="row mb-4">
+        <div class="col-md-6 mb-3">
+            <div class="card p-3">
+                <h5 class="card-title">Histórico de Puntajes</h5>
+                <div class="chart-wrapper">
+                    <canvas id="scoreChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card p-3">
+                <h5 class="card-title">Distribución de Riesgos</h5>
+                <div class="chart-wrapper">
+                    <canvas id="riskChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Correlaciones -->
+    <div class="card correlation-card mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-4">Análisis de Correlaciones</h5>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <h6 class="mb-2">Correlación Ánimo-Estrés</h6>
+                        <div class="h4">{{ correlations.mood_stress }}</div>
+                        <small class="text-muted">Valor negativo indica que a mayor estrés, menor ánimo</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <h6 class="mb-2">Correlación Ánimo-Sueño</h6>
+                        <div class="h4">{{ correlations.mood_sleep }}</div>
+                        <small class="text-muted">Valor positivo indica que a más sueño, mejor ánimo</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Encuestas Table -->
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Historial de Encuestas</h5>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID Encuesta</th>
+                            <th>ID Usuario</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Estrés</th>
+                            <th>Sueño</th>
+                            <th>Ejercicio</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in surveys %}
+                        <tr>
+                            <td>{{ s['survey_id'] }}</td>
+                            <td>{{ s['user_id'] }}</td>
+                            <td>{{ s['timestamp'] }}</td>
+                            <td>
+                                <span class="badge {% if s.mood|int >= 4 %}bg-success{% elif s.mood|int <= 2 %}bg-danger{% else %}bg-warning{% endif %}">
+                                    {{ s.mood }}/5
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge {% if s.stress|int >= 4 %}bg-danger{% elif s.stress|int <= 2 %}bg-success{% else %}bg-warning{% endif %}">
+                                    {{ s.stress }}/5
+                                </span>
+                            </td>
+                            <td>{{ s.sleep }}h</td>
+                            <td>{{ s.exercise }}</td>
+                            <td>
+                                <a class="btn btn-sm btn-outline-primary" href="{{ url_for('recommendations_for_survey', survey_id=s['survey_id']) }}">Ver recomendaciones</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        No hay datos de encuestas disponibles todavía.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
     <script>
-    const scores = {{ scores|tojson | safe }};
-    const risks = {{ risks|tojson | safe }};
-        // Gráfica de puntajes
-        new Chart(document.getElementById('scoreChart'), {
-            type: 'bar',
-            data: {
-                labels: scores.map((_, i) => 'Encuesta ' + (i+1)),
-                datasets: [{
-                    label: 'Puntaje total',
-                    data: scores,
-                    backgroundColor: 'rgba(54, 162, 235, 0.5)'
-                }]
+        // Datos de encuestas
+        {% if surveys %}
+        document.addEventListener('DOMContentLoaded', function () {
+            const surveysData = {{ surveys|tojson|safe }};
+            const scoreCtx = document.getElementById('scoreChart');
+            const riskCtx = document.getElementById('riskChart');
+
+            if (!scoreCtx || !riskCtx || !surveysData || !surveysData.length) {
+                return;
             }
+
+            // Temporal line chart for mood and stress
+            new Chart(scoreCtx, {
+                type: 'line',
+                data: {
+                    labels: surveysData.map(s => (new Date(s.timestamp)).toLocaleDateString()),
+                    datasets: [{
+                        label: 'Estado de Ánimo',
+                        data: surveysData.map(s => parseInt(s.mood)),
+                        borderColor: 'rgb(54, 162, 235)',
+                        backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                        tension: 0.1
+                    }, {
+                        label: 'Nivel de Estrés',
+                        data: surveysData.map(s => parseInt(s.stress)),
+                        borderColor: 'rgb(255, 99, 132)',
+                        backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, max: 5, title: { display: true, text: 'Nivel' } },
+                        x: { title: { display: true, text: 'Fecha' } }
+                    },
+                    plugins: { legend: { position: 'top' } }
+                }
+            });
+
+            // Doughnut chart for exercise distribution
+            const exerciseCounts = surveysData.reduce((acc, s) => {
+                acc[s.exercise] = (acc[s.exercise] || 0) + 1;
+                return acc;
+            }, {});
+
+            new Chart(riskCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(exerciseCounts),
+                    datasets: [{ data: Object.values(exerciseCounts), backgroundColor: ['rgb(255, 99, 132)', 'rgb(54, 162, 235)', 'rgb(255, 206, 86)', 'rgb(75, 192, 192)'] }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' }, title: { display: true, text: 'Distribución de Actividad Física' } }
+                }
+            });
         });
-        // Gráfica de riesgos
-        const riskCounts = risks.reduce((acc, r) => { acc[r] = (acc[r]||0)+1; return acc; }, {});
-        new Chart(document.getElementById('riskChart'), {
-            type: 'pie',
-            data: {
-                labels: Object.keys(riskCounts),
-                datasets: [{
-                    label: 'Riesgo',
-                    data: Object.values(riskCounts),
-                    backgroundColor: ['#e74c3c','#f1c40f','#2ecc71']
-                }]
-            }
-        });
+        {% endif %}
     </script>
-    <h3>Encuestas registradas</h3>
-    <table border="1">
-        <tr>
-            <th>ID Encuesta</th><th>ID Usuario</th><th>Fecha</th><th>Puntaje</th><th>Riesgo</th><th>Acción</th>
-        </tr>
-        {% for s in surveys %}
-        <tr>
-            <td>{{ s['survey_id'] }}</td>
-            <td>{{ s['user_id'] }}</td>
-            <td>{{ s['timestamp'] }}</td>
-            <td>{{ s['total_score'] }}</td>
-            <td>{{ s['risk_flag'] }}</td>
-            <td><a href="{{ url_for('recommendations', risk_flag=s['risk_flag']) }}">Ver recomendaciones</a></td>
-        </tr>
-        {% endfor %}
-    </table>
-    <a href="{{ url_for('home') }}">Volver al inicio</a>
-</body>
-</html>
+{% endblock %}

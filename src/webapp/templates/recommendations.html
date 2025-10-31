@@ -1,16 +1,41 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Recomendaciones</title>
-</head>
-<body>
-    <h2>Recomendaciones para riesgo: {{ risk_flag }}</h2>
-    <ul>
-        {% for r in resources %}
-            <li>{{ r }}</li>
-        {% endfor %}
-    </ul>
-    <a href="{{ url_for('dashboard') }}">Volver al panel</a>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block title %}Recomendaciones · Emotional Monitor{% endblock %}
+
+{% block head %}
+    <style>.resource-card { max-width: 760px; margin: 0 auto; }</style>
+{% endblock %}
+
+{% block content %}
+    <div class="container py-4">
+        <div class="card resource-card mb-3">
+            <div class="card-body">
+                <h3 class="card-title">Recomendaciones</h3>
+                <h6 class="text-muted">Nivel de riesgo: <span class="fw-semibold">{{ risk_flag }}</span></h6>
+                <p class="mb-2">A continuación encontrarás recursos y sugerencias acorde al nivel de riesgo detectado.</p>
+                <ul class="list-group my-3">
+                    {% for r in resources %}
+                        <li class="list-group-item">{{ r }}</li>
+                    {% endfor %}
+                </ul>
+                {% if survey %}
+                    <div class="mt-3">
+                        <h5>Detalles de la encuesta seleccionada</h5>
+                        <dl class="row">
+                            <dt class="col-sm-4">ID Encuesta</dt><dd class="col-sm-8">{{ survey['survey_id'] }}</dd>
+                            <dt class="col-sm-4">Usuario</dt><dd class="col-sm-8">{{ survey['user_id'] }}</dd>
+                            <dt class="col-sm-4">Fecha</dt><dd class="col-sm-8">{{ survey['timestamp'] }}</dd>
+                            <dt class="col-sm-4">Respuestas</dt>
+                            <dd class="col-sm-8">Q1: {{ survey.get('q1') }}, Q2: {{ survey.get('q2') }}, Q3: {{ survey.get('q3') }}, Q4: {{ survey.get('q4') }}</dd>
+                            <dt class="col-sm-4">Puntaje total</dt><dd class="col-sm-8">{{ survey.get('total_score') }}</dd>
+                        </dl>
+                    </div>
+                {% endif %}
+                <div class="d-flex gap-2">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Volver al panel</a>
+                    <a href="{{ url_for('home') }}" class="btn btn-link">Inicio</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
